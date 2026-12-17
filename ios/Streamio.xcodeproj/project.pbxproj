@@ -1,0 +1,574 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		043E62CD9A98989350DD1823 /* EpisodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACA3EF53A9683FF38942270 /* EpisodeTests.swift */; };
+		43CF9C57F0B4C68EE9C98186 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF6A69827AE4A47C2F2B824A /* Assets.xcassets */; };
+		4F4B20CCCBA354F3C671F0A9 /* CatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6696F82333F32421863E4BF3 /* CatalogView.swift */; };
+		65459FFC7D3B15B21EA18155 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0798BB75B12DF0E93120499 /* AppLanguage.swift */; };
+		69AFAE77CD83A0770FFA38D3 /* LinkPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEE1AA57F961F17E29740719 /* LinkPolicyTests.swift */; };
+		6C3ABB92FE2EFE5A1B8CE79E /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB3900E450D67FCF87A80A5 /* AppLanguageTests.swift */; };
+		77104275E70424A1E15C2E9A /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ED315BAE1B158FC344BD664F /* AppShortcuts.xcstrings */; };
+		85E2B39118F8D168F0A85C45 /* ShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE55E26D73BC232A55ACA2F /* ShortcutTests.swift */; };
+		AD613A50830BE6F173A93187 /* StreamioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3EB697F60C5021A12ADCA3 /* StreamioApp.swift */; };
+		ADF4E73F3D3E378C461A84C2 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695B445698235ED9C99E36A9 /* Library.swift */; };
+		AE03B95AC5534EA40682C061 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = DECECACD86F38EB7B99CFEF0 /* Localizable.strings */; };
+		B17045E5B531271EA3682DBF /* AddonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A082721EBC5BF7786518B9 /* AddonTests.swift */; };
+		B9EA154BFEBA4A95106D3B5E /* AddonClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2545761DD7CA479C35C730D5 /* AddonClient.swift */; };
+		C2B72D880173922B86D932DB /* StreamioUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2225F8EA2332C91EF54141DC /* StreamioUITests.swift */; };
+		DD00AFB42FA16C5EBC72C08E /* VisualDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87840F35DED31E3819B47FE4 /* VisualDesign.swift */; };
+		E469645F9C54A9D4D1F5938C /* StreamioShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12AC7C773A9E1770FFABBD1 /* StreamioShortcuts.swift */; };
+		E794F50E8004CD78AA1F7E2F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D1A3A178FE29AF03DC2A00CB /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		694D8A652050558415F7B5CE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8D87A9BBC0275B708A974C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DFEF6A32DBDD9ECA2A0FEF6;
+			remoteInfo = Streamio;
+		};
+		7F44C2A09F84D4458FEB2284 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8D87A9BBC0275B708A974C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DFEF6A32DBDD9ECA2A0FEF6;
+			remoteInfo = Streamio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2225F8EA2332C91EF54141DC /* StreamioUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamioUITests.swift; sourceTree = "<group>"; };
+		2545761DD7CA479C35C730D5 /* AddonClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddonClient.swift; sourceTree = "<group>"; };
+		28A082721EBC5BF7786518B9 /* AddonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddonTests.swift; sourceTree = "<group>"; };
+		4ACA3EF53A9683FF38942270 /* EpisodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeTests.swift; sourceTree = "<group>"; };
+		6696F82333F32421863E4BF3 /* CatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogView.swift; sourceTree = "<group>"; };
+		695B445698235ED9C99E36A9 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		6B3EB697F60C5021A12ADCA3 /* StreamioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamioApp.swift; sourceTree = "<group>"; };
+		711DC152AB458EA020977173 /* StreamioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StreamioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EB5F2DD67F66542A7697324 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
+		8538A9D54F2F2D366E1D879D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		87840F35DED31E3819B47FE4 /* VisualDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualDesign.swift; sourceTree = "<group>"; };
+		99478E2896DB6DC85012D1E3 /* Streamio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Streamio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0798BB75B12DF0E93120499 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		B12AC7C773A9E1770FFABBD1 /* StreamioShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamioShortcuts.swift; sourceTree = "<group>"; };
+		B9723EB64BB9725A9A25F1AE /* StreamioUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StreamioUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBB3900E450D67FCF87A80A5 /* AppLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageTests.swift; sourceTree = "<group>"; };
+		D1A3A178FE29AF03DC2A00CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DDE55E26D73BC232A55ACA2F /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
+		ED315BAE1B158FC344BD664F /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		EF6A69827AE4A47C2F2B824A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FEE1AA57F961F17E29740719 /* LinkPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkPolicyTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		78CB07A755BC0561B3BC7806 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				99478E2896DB6DC85012D1E3 /* Streamio.app */,
+				711DC152AB458EA020977173 /* StreamioTests.xctest */,
+				B9723EB64BB9725A9A25F1AE /* StreamioUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		858139D92FF19B997DD0F0F5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2545761DD7CA479C35C730D5 /* AddonClient.swift */,
+				A0798BB75B12DF0E93120499 /* AppLanguage.swift */,
+				ED315BAE1B158FC344BD664F /* AppShortcuts.xcstrings */,
+				EF6A69827AE4A47C2F2B824A /* Assets.xcassets */,
+				6696F82333F32421863E4BF3 /* CatalogView.swift */,
+				695B445698235ED9C99E36A9 /* Library.swift */,
+				D1A3A178FE29AF03DC2A00CB /* PrivacyInfo.xcprivacy */,
+				6B3EB697F60C5021A12ADCA3 /* StreamioApp.swift */,
+				B12AC7C773A9E1770FFABBD1 /* StreamioShortcuts.swift */,
+				87840F35DED31E3819B47FE4 /* VisualDesign.swift */,
+				DECECACD86F38EB7B99CFEF0 /* Localizable.strings */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D334513D8D813072FEB99FC4 = {
+			isa = PBXGroup;
+			children = (
+				858139D92FF19B997DD0F0F5 /* Sources */,
+				DD8F7E84E914180A29EFCC1E /* Tests */,
+				D69C676B40DDFD47456A64C2 /* UITests */,
+				78CB07A755BC0561B3BC7806 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D69C676B40DDFD47456A64C2 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				2225F8EA2332C91EF54141DC /* StreamioUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		DD8F7E84E914180A29EFCC1E /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				28A082721EBC5BF7786518B9 /* AddonTests.swift */,
+				BBB3900E450D67FCF87A80A5 /* AppLanguageTests.swift */,
+				4ACA3EF53A9683FF38942270 /* EpisodeTests.swift */,
+				FEE1AA57F961F17E29740719 /* LinkPolicyTests.swift */,
+				DDE55E26D73BC232A55ACA2F /* ShortcutTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04919A6E8F9F094994F4BE1F /* StreamioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 43AA08E40866B873BB5077BF /* Build configuration list for PBXNativeTarget "StreamioTests" */;
+			buildPhases = (
+				3CAA6D8466543AAAA0F05FEE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CC11806A6B0FA2EEADC2C5E5 /* PBXTargetDependency */,
+			);
+			name = StreamioTests;
+			packageProductDependencies = (
+			);
+			productName = StreamioTests;
+			productReference = 711DC152AB458EA020977173 /* StreamioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		0DFEF6A32DBDD9ECA2A0FEF6 /* Streamio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 777913996768FF2CD5994F09 /* Build configuration list for PBXNativeTarget "Streamio" */;
+			buildPhases = (
+				E8D189E3B7FD6265FDDD7988 /* Sources */,
+				3A015546F0FA9BBF43948B6A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Streamio;
+			packageProductDependencies = (
+			);
+			productName = Streamio;
+			productReference = 99478E2896DB6DC85012D1E3 /* Streamio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BE25E9BB30B09A85CAC27106 /* StreamioUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6904CEF95C047C11840CD6F7 /* Build configuration list for PBXNativeTarget "StreamioUITests" */;
+			buildPhases = (
+				B05ECF898C5E403713A73765 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6CCD980CEA2DBE28E5532D3B /* PBXTargetDependency */,
+			);
+			name = StreamioUITests;
+			packageProductDependencies = (
+			);
+			productName = StreamioUITests;
+			productReference = B9723EB64BB9725A9A25F1AE /* StreamioUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A8D87A9BBC0275B708A974C6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					BE25E9BB30B09A85CAC27106 = {
+						TestTargetID = 0DFEF6A32DBDD9ECA2A0FEF6;
+					};
+				};
+			};
+			buildConfigurationList = 8D8EDEFE2FF913A525D05F83 /* Build configuration list for PBXProject "Streamio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+				en,
+			);
+			mainGroup = D334513D8D813072FEB99FC4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 78CB07A755BC0561B3BC7806 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0DFEF6A32DBDD9ECA2A0FEF6 /* Streamio */,
+				04919A6E8F9F094994F4BE1F /* StreamioTests */,
+				BE25E9BB30B09A85CAC27106 /* StreamioUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3A015546F0FA9BBF43948B6A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77104275E70424A1E15C2E9A /* AppShortcuts.xcstrings in Resources */,
+				43CF9C57F0B4C68EE9C98186 /* Assets.xcassets in Resources */,
+				AE03B95AC5534EA40682C061 /* Localizable.strings in Resources */,
+				E794F50E8004CD78AA1F7E2F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3CAA6D8466543AAAA0F05FEE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B17045E5B531271EA3682DBF /* AddonTests.swift in Sources */,
+				6C3ABB92FE2EFE5A1B8CE79E /* AppLanguageTests.swift in Sources */,
+				043E62CD9A98989350DD1823 /* EpisodeTests.swift in Sources */,
+				69AFAE77CD83A0770FFA38D3 /* LinkPolicyTests.swift in Sources */,
+				85E2B39118F8D168F0A85C45 /* ShortcutTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B05ECF898C5E403713A73765 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2B72D880173922B86D932DB /* StreamioUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8D189E3B7FD6265FDDD7988 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9EA154BFEBA4A95106D3B5E /* AddonClient.swift in Sources */,
+				65459FFC7D3B15B21EA18155 /* AppLanguage.swift in Sources */,
+				4F4B20CCCBA354F3C671F0A9 /* CatalogView.swift in Sources */,
+				ADF4E73F3D3E378C461A84C2 /* Library.swift in Sources */,
+				AD613A50830BE6F173A93187 /* StreamioApp.swift in Sources */,
+				E469645F9C54A9D4D1F5938C /* StreamioShortcuts.swift in Sources */,
+				DD00AFB42FA16C5EBC72C08E /* VisualDesign.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6CCD980CEA2DBE28E5532D3B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DFEF6A32DBDD9ECA2A0FEF6 /* Streamio */;
+			targetProxy = 7F44C2A09F84D4458FEB2284 /* PBXContainerItemProxy */;
+		};
+		CC11806A6B0FA2EEADC2C5E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DFEF6A32DBDD9ECA2A0FEF6 /* Streamio */;
+			targetProxy = 694D8A652050558415F7B5CE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		DECECACD86F38EB7B99CFEF0 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7EB5F2DD67F66542A7697324 /* ar */,
+				8538A9D54F2F2D366E1D879D /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		272E92364012C72D9B1B8BA4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.StreamioUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Streamio;
+			};
+			name = Release;
+		};
+		2BE07622817B9E6F4EDE28AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.StreamioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamio.app/Streamio";
+			};
+			name = Debug;
+		};
+		5034A0DCE233EBCB9786EF46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.StreamioTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamio.app/Streamio";
+			};
+			name = Release;
+		};
+		69941C07A8A1A379A83E1B29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8725C6F47AF67F10CC0E7069 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		890738D246ACC507F34A8273 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Streamio;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.streamio;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DEF482108BC0DE0F3BA39FD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Streamio;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.streamio;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FB70008144CAFD5AC2E2F837 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.StreamioUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Streamio;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		43AA08E40866B873BB5077BF /* Build configuration list for PBXNativeTarget "StreamioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2BE07622817B9E6F4EDE28AC /* Debug */,
+				5034A0DCE233EBCB9786EF46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6904CEF95C047C11840CD6F7 /* Build configuration list for PBXNativeTarget "StreamioUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB70008144CAFD5AC2E2F837 /* Debug */,
+				272E92364012C72D9B1B8BA4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		777913996768FF2CD5994F09 /* Build configuration list for PBXNativeTarget "Streamio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				890738D246ACC507F34A8273 /* Debug */,
+				DEF482108BC0DE0F3BA39FD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8D8EDEFE2FF913A525D05F83 /* Build configuration list for PBXProject "Streamio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8725C6F47AF67F10CC0E7069 /* Debug */,
+				69941C07A8A1A379A83E1B29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A8D87A9BBC0275B708A974C6 /* Project object */;
+}

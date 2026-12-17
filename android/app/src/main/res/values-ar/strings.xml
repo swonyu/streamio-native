@@ -1,0 +1,9 @@
+<resources>
+<string name="app_name">ستريميو</string><string name="headline">عالمك من القصص</string>
+<string name="source_notice">اربط مصدراً مجانياً مصرحاً لك باستخدامه. لا يتضمن التطبيق مزودين أو تجاوزاً للاشتراكات أو بيانات تسجيل دخول.</string>
+<string name="source_address">عنوان HTTPS لملف الإضافة</string><string name="connect">اتصال</string><string name="done">تم</string>
+<string name="source_error">المصدر غير متاح أو غير متوافق. تحقق من عنوانه وحاول مجدداً.</string>
+<string name="episodes_pending">اختيار الحلقات غير مطبق بعد على أندرويد.</string>
+<string name="no_streams">لم تتوفر روابط HTTPS مباشرة ومتوافقة.</string>
+<string name="preview_notice">نسخة قيد التطوير. مزامنة الحساب والمكتبة المحفوظة والإعلانات والنشر غير مفعلة. عنوان المصدر للجلسة فقط. تعتمد حقوق المحتوى وتوفره على المصدر.</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+<string name="app_name">Streamio</string><string name="headline">Your world of stories</string>
+<string name="source_notice">Connect a free source you are authorized to use. No providers, subscription bypass or account credentials are bundled.</string>
+<string name="source_address">HTTPS manifest address</string><string name="connect">Connect</string><string name="done">Done</string>
+<string name="source_error">Source unavailable or incompatible. Check its address and try again.</string>
+<string name="episodes_pending">Episode selection is not yet implemented on Android.</string>
+<string name="no_streams">No compatible direct HTTPS streams supplied.</string>
+<string name="preview_notice">Development preview. Native account sync, saved library, ads and store release are not enabled. Source addresses are session-only. Content rights and availability depend on the source.</string>
+</resources>

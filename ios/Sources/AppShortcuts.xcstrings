@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Open my library in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح مكتبتي في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Search titles in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن عنوان في ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
