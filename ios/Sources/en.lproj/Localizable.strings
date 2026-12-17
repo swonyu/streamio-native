@@ -40,6 +40,8 @@
 "Library needs attention" = "Library needs attention";
 "Your saved library could not be read. It has not been overwritten." = "Your saved library could not be read. It has not been overwritten.";
 "Your change could not be saved. Please try again." = "Your change could not be saved. Please try again.";
+"Your library changed. The latest titles are loaded. Try again to apply your change." = "Your library changed. The latest titles are loaded. Try again to apply your change.";
+"Your library file is missing or unreadable. Restore it and try again." = "Your library file is missing or unreadable. Restore it and try again.";
 "Streamio for iPhone · 0.1" = "Streamio for iPhone · 0.1";
 "Native companion preview" = "Native companion preview";
 "Native catalogues and direct HTTPS playback from authorized add-ons, local bookmarks and secure website access. Series episodes are supported when supplied by the source. Account sync is not yet supported." = "Native catalogues and direct HTTPS playback from authorized add-ons, local bookmarks and secure website access. Series episodes are supported when supplied by the source. Account sync is not yet supported.";

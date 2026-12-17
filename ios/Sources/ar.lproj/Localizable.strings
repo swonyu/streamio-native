@@ -40,6 +40,8 @@
 "Library needs attention" = "المكتبة تحتاج إلى مراجعة";
 "Your saved library could not be read. It has not been overwritten." = "تعذرت قراءة مكتبتك المحفوظة. لم يتم استبدالها.";
 "Your change could not be saved. Please try again." = "تعذر حفظ التغيير. حاول مرة أخرى.";
+"Your library changed. The latest titles are loaded. Try again to apply your change." = "تغيّرت مكتبتك. حُمّلت أحدث العناوين. حاول مرة أخرى لتطبيق التغيير.";
+"Your library file is missing or unreadable. Restore it and try again." = "ملف مكتبتك مفقود أو تعذّرت قراءته. استعد الملف وحاول مرة أخرى.";
 "Streamio for iPhone · 0.1" = "ستريميو للآيفون · ٠٫١";
 "Native companion preview" = "نسخة تجريبية من التطبيق";
 "Native catalogues and direct HTTPS playback from authorized add-ons, local bookmarks and secure website access. Series episodes are supported when supplied by the source. Account sync is not yet supported." = "كتالوجات وتشغيل HTTPS مباشر من إضافات مصرح بها، وعناوين محلية ووصول آمن للموقع. تُدعم حلقات المسلسلات عندما يوفرها المصدر. مزامنة الحساب غير مدعومة بعد.";

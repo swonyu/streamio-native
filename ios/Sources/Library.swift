@@ -37,6 +37,7 @@ enum LinkPolicy {
     @Published private(set) var writeError: String?
     var error: String? { readError ?? writeError }
     private let file: URL
+    private var lastSavedData: Data?
     @Published private(set) var website: URL?
     private let preferences: UserDefaults?
     private static let websiteKey = "library.website"
@@ -47,13 +48,22 @@ enum LinkPolicy {
         website = store?.string(forKey: Self.websiteKey).flatMap(LinkPolicy.website)
         self.file = file ?? URL.documentsDirectory.appending(path: "library.json")
         do {
-            items = try JSONDecoder().decode([SavedTitle].self, from: Data(contentsOf: self.file))
+            try load(Data(contentsOf: self.file))
         } catch CocoaError.fileReadNoSuchFile {
             // Only a missing file is a new library. An inaccessible file may contain bookmarks.
         } catch {
             readError = "Your saved library could not be read. It has not been overwritten."
         }
     }
+
+    private func load(_ data: Data) throws {
+        let decoded = try JSONDecoder().decode([SavedTitle].self, from: data)
+        // Both list rows and removals depend on a unique identifier per title.
+        guard Set(decoded.map(\.id)).count == decoded.count else { throw CocoaError(.fileReadCorruptFile) }
+        items = decoded
+        lastSavedData = data
+    }
+
     @discardableResult
     func configureWebsite(_ address: String) -> Bool {
         guard let home = LinkPolicy.website(address) else { return false }
@@ -77,7 +87,8 @@ enum LinkPolicy {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { return false }
         if items.contains(where: { $0.url == url }) {
-            // The link is already saved. Keep its original title and identity.
+            // Only a duplicate still on disk can close the draft without writing.
+            guard validateSnapshot() else { return false }
             writeError = nil
             return true
         }
@@ -85,16 +96,35 @@ enum LinkPolicy {
     }
 
     func remove(_ item: SavedTitle) {
-        guard items.contains(where: { $0.id == item.id }) else { return }
+        // A pending confirmation may refer to a title edited during a reload.
+        guard items.contains(item) else { return }
         persist(items.filter { $0.id != item.id })
+    }
+
+    // Detect completed edits. A concurrent writer can still change the file
+    // between this read and the atomic replacement.
+    private func validateSnapshot() -> Bool {
+        guard readError == nil else { return false }
+        do {
+            let current = try Data(contentsOf: file)
+            if current == lastSavedData { return true }
+            try load(current)
+            writeError = "Your library changed. The latest titles are loaded. Try again to apply your change."
+        } catch CocoaError.fileReadNoSuchFile where lastSavedData == nil {
+            return true
+        } catch {
+            writeError = "Your library file is missing or unreadable. Restore it and try again."
+        }
+        return false
     }
 
     @discardableResult
     private func persist(_ updated: [SavedTitle]) -> Bool {
-        guard readError == nil else { return false }
         do {
             let data = try JSONEncoder().encode(updated)
+            guard validateSnapshot() else { return false }
             try data.write(to: file, options: [.atomic, .completeFileProtection])
+            lastSavedData = data
             items = updated
             writeError = nil
             return true
