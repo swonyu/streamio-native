@@ -33,7 +33,9 @@ enum LinkPolicy {
 
 @MainActor final class LibraryStore: ObservableObject {
     @Published private(set) var items: [SavedTitle] = []
-    @Published var error: String?
+    private(set) var readError: String?
+    @Published private(set) var writeError: String?
+    var error: String? { readError ?? writeError }
     private let file: URL
     @Published private(set) var website: URL?
     private let preferences: UserDefaults?
@@ -45,10 +47,12 @@ enum LinkPolicy {
         website = store?.string(forKey: Self.websiteKey).flatMap(LinkPolicy.website)
         self.file = file ?? URL.documentsDirectory.appending(path: "library.json")
         do {
-            if FileManager.default.fileExists(atPath: self.file.path) {
-                items = try JSONDecoder().decode([SavedTitle].self, from: Data(contentsOf: self.file))
-            }
-        } catch { self.error = "Your saved library could not be read. It has not been overwritten." }
+            items = try JSONDecoder().decode([SavedTitle].self, from: Data(contentsOf: self.file))
+        } catch CocoaError.fileReadNoSuchFile {
+            // Only a missing file is a new library. An inaccessible file may contain bookmarks.
+        } catch {
+            readError = "Your saved library could not be read. It has not been overwritten."
+        }
     }
     @discardableResult
     func configureWebsite(_ address: String) -> Bool {
@@ -67,18 +71,36 @@ enum LinkPolicy {
         LinkPolicy.bookmark(text, for: website)
     }
 
-    func add(title: String, url: URL) {
-        guard error == nil, bookmark(url.absoluteString) != nil else { return }
+    @discardableResult
+    func add(title: String, url: URL) -> Bool {
+        guard bookmark(url.absoluteString) != nil else { return false }
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !title.isEmpty, !items.contains(where: { $0.url == url }) else { return }
-        persist(items + [SavedTitle(title: title, url: url)])
+        guard !title.isEmpty else { return false }
+        if items.contains(where: { $0.url == url }) {
+            // The link is already saved. Keep its original title and identity.
+            writeError = nil
+            return true
+        }
+        return persist(items + [SavedTitle(title: title, url: url)])
     }
-    func remove(_ item: SavedTitle) { persist(items.filter { $0.id != item.id }) }
-    private func persist(_ updated: [SavedTitle]) {
+
+    func remove(_ item: SavedTitle) {
+        guard items.contains(where: { $0.id == item.id }) else { return }
+        persist(items.filter { $0.id != item.id })
+    }
+
+    @discardableResult
+    private func persist(_ updated: [SavedTitle]) -> Bool {
+        guard readError == nil else { return false }
         do {
             let data = try JSONEncoder().encode(updated)
             try data.write(to: file, options: [.atomic, .completeFileProtection])
             items = updated
-        } catch { self.error = "Your change could not be saved. Please try again." }
+            writeError = nil
+            return true
+        } catch {
+            writeError = "Your change could not be saved. Please try again."
+            return false
+        }
     }
 }

@@ -101,7 +101,7 @@ struct HomeView: View {
                 } else {
                     searchResults
                 }
-                if let error = library.error {
+                if let error = library.readError {
                     Section { Text(LocalizedStringKey(error)).foregroundStyle(.secondary) }
                 }
             }
@@ -129,7 +129,7 @@ struct HomeView: View {
         }
         if catalogue.loading {
             ProgressView("Loading…")
-        } else if matches.saved.isEmpty && matches.catalogue.isEmpty && library.error == nil {
+        } else if matches.saved.isEmpty && matches.catalogue.isEmpty && library.readError == nil {
             ContentUnavailableView {
                 Label("No matching titles", systemImage: "magnifyingglass")
             } description: {
@@ -178,7 +178,7 @@ struct LibraryView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if let error = library.error { ContentUnavailableView("Library needs attention", systemImage: "exclamationmark.triangle", description: Text(LocalizedStringKey(error))) }
+                if let error = library.readError { ContentUnavailableView("Library needs attention", systemImage: "exclamationmark.triangle", description: Text(LocalizedStringKey(error))) }
                 else if library.items.isEmpty { ContentUnavailableView("No saved titles yet", systemImage: "bookmark", description: Text("Tap + to save a title link. Your library stays on this device.")) }
                 else {
                     List(filtered) { item in
@@ -202,7 +202,10 @@ struct LibraryView: View {
                     }.overlay { if filtered.isEmpty { ContentUnavailableView("No matching titles", systemImage: "magnifyingglass") } }
                 }
             }.navigationTitle("My Library").searchable(text: $navigation.libraryFilter, prompt: "Search saved titles")
-                .toolbar { Button { navigation.sheet = .saveTitle } label: { Label("Save title", systemImage: "plus") }.disabled(library.error != nil) }
+                .safeAreaInset(edge: .top) {
+                    if let error = library.writeError { LibraryWriteNotice(message: error) }
+                }
+                .toolbar { Button { navigation.sheet = .saveTitle } label: { Label("Save title", systemImage: "plus") }.disabled(library.readError != nil) }
                 .alert("Remove saved title?", isPresented: Binding(get: { navigation.removal != nil }, set: { if !$0 { navigation.removal = nil } })) {
                     Button("Cancel", role: .cancel) { navigation.removal = nil }
                     Button("Remove", role: .destructive) { if let item = navigation.removal { library.remove(item) }; navigation.removal = nil }
@@ -211,11 +214,24 @@ struct LibraryView: View {
     }
 }
 
+private struct LibraryWriteNotice: View {
+    let message: String
+
+    var body: some View {
+        Label(LocalizedStringKey(message), systemImage: "exclamationmark.triangle")
+            .foregroundStyle(.orange)
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(.regularMaterial, ignoresSafeAreaEdges: [])
+    }
+}
+
 struct AddTitleView: View {
     @EnvironmentObject private var library: LibraryStore
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
     @State private var link = ""
+    @State private var saveError: String?
     var body: some View {
         NavigationStack {
             Form {
@@ -225,11 +241,19 @@ struct AddTitleView: View {
                     TextField("https://example.org/…", text: $link).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 Section { Text("Save an HTTPS link from your chosen website. Leave out query strings. Saving a link does not download media.") }
-            }.navigationTitle("Save title").toolbar {
+            }
+            .safeAreaInset(edge: .top) {
+                if let saveError { LibraryWriteNotice(message: saveError) }
+            }
+            .navigationTitle("Save title").toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { if let url = library.bookmark(link) { library.add(title: title, url: url); if library.error == nil { dismiss() } } }
-                        .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || library.bookmark(link) == nil)
+                    Button("Save") {
+                        guard let url = library.bookmark(link) else { return }
+                        if library.add(title: title, url: url) { dismiss() }
+                        else { saveError = library.error }
+                    }
+                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || library.bookmark(link) == nil)
                 }
             }
         }
