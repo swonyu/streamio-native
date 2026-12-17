@@ -21,7 +21,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
-import kotlinx.coroutines.launch
 import java.net.URI
 
 class MainActivity : ComponentActivity() {
@@ -37,17 +36,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable private fun StreamioScreen() {
     var address by rememberSaveable { mutableStateOf("") }
-    var source by remember { mutableStateOf<URI?>(null) }
-    var catalogs by remember { mutableStateOf(emptyList<Catalog>()) }
-    var titles by remember { mutableStateOf(emptyList<Title>()) }
-    var streams by remember { mutableStateOf(emptyList<Playable>()) }
-    var selected by remember { mutableStateOf<Title?>(null) }
     var playing by remember { mutableStateOf<URI?>(null) }
-    var busy by remember { mutableStateOf(false) }
-    var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val client = remember { AddonClient() }
-    val genericError = stringResource(R.string.source_error)
+    val browser = remember(scope) { CatalogBrowser(scope, AddonClient()) }
+    val view by browser.state.collectAsState()
+    val busy = view.status == BrowseStatus.Loading
     if (playing != null) {
         Column { TextButton(onClick = { playing = null }) { Text(stringResource(R.string.done)) }; NativePlayer(playing!!) }
         return
@@ -65,53 +58,29 @@ class MainActivity : ComponentActivity() {
         item {
             OutlinedTextField(address, onValueChange = { address = it }, modifier = Modifier.fillMaxWidth(), enabled = !busy,
                 label = { Text(stringResource(R.string.source_address)) }, singleLine = true)
-            Button(enabled = !busy && address.isNotBlank(), onClick = {
-                scope.launch {
-                    busy = true; failed = false; catalogs = emptyList(); titles = emptyList(); streams = emptyList(); selected = null; source = null
-                    try {
-                        val uri = SourcePolicy.publicHttps(address.trim()) ?: error("Invalid address")
-                        require(uri.path.endsWith("/manifest.json") && uri.query == null && uri.fragment == null)
-                        val json = client.read(uri); val array = json.getJSONArray("catalogs")
-                        catalogs = (0 until array.length()).map { val item = array.getJSONObject(it); Catalog(item.getString("type"), item.getString("id"), item.optString("name", item.getString("id"))) }
-                        source = uri
-                    } catch (_: Exception) { failed = true } finally { busy = false }
-                }
-            }) { Text(stringResource(R.string.connect)) }
+            Button(enabled = !busy && address.isNotBlank(), onClick = { browser.connect(address) }) {
+                Text(stringResource(R.string.connect))
+            }
         }
         if (busy) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-        if (failed) item { Text(genericError, color = MaterialTheme.colorScheme.error) }
-        items(catalogs) { catalog ->
-            OutlinedButton(enabled = !busy, onClick = {
-                val root = source ?: return@OutlinedButton
-                scope.launch {
-                    busy = true; failed = false; titles = emptyList(); streams = emptyList(); selected = null
-                    try {
-                        val array = client.read(SourcePolicy.endpoint(root, "catalog", catalog.type, catalog.id)).getJSONArray("metas")
-                        titles = (0 until array.length()).map { val item = array.getJSONObject(it); Title(item.getString("type"), item.getString("id"), item.getString("name")) }.distinctBy { it.type + ":" + it.id }
-                    } catch (_: Exception) { failed = true } finally { busy = false }
-                }
-            }, modifier = Modifier.fillMaxWidth()) { Text(catalog.name) }
+        if (view.status == BrowseStatus.Failed) item {
+            Text(stringResource(R.string.source_error), color = MaterialTheme.colorScheme.error)
         }
-        items(titles) { title ->
-            TextButton(enabled = !busy, onClick = {
-                selected = title; streams = emptyList()
-                val root = source ?: return@TextButton
-                if (title.type == "series") return@TextButton
-                scope.launch {
-                    busy = true; failed = false
-                    try {
-                        val array = client.read(SourcePolicy.endpoint(root, "stream", title.type, title.id)).getJSONArray("streams")
-                        streams = (0 until array.length()).mapNotNull {
-                            val item = array.getJSONObject(it)
-                            if (item.has("infoHash")) null else SourcePolicy.publicHttps(item.optString("url"))?.let { uri -> Playable(item.optString("title", item.optString("name", "HTTPS")), uri) }
-                        }
-                    } catch (_: Exception) { failed = true } finally { busy = false }
-                }
-            }) { Text(title.name) }
+        items(view.catalogs) { catalog ->
+            OutlinedButton(enabled = !busy, onClick = { browser.open(catalog) }, modifier = Modifier.fillMaxWidth()) {
+                Text(catalog.name)
+            }
         }
-        if (selected?.type == "series") item { Text(stringResource(R.string.episodes_pending)) }
-        if (selected != null && selected?.type != "series" && streams.isEmpty() && !busy) item { Text(stringResource(R.string.no_streams)) }
-        items(streams) { stream -> Button(onClick = { playing = stream.uri }, modifier = Modifier.fillMaxWidth()) { Text(stream.name) } }
+        items(view.titles) { title ->
+            TextButton(onClick = { browser.select(title) }) { Text(title.name) }
+        }
+        if (view.status == BrowseStatus.Series) item { Text(stringResource(R.string.episodes_pending)) }
+        if (view.status == BrowseStatus.NoStreams) item { Text(stringResource(R.string.no_streams)) }
+        items(view.streams) { stream ->
+            Button(onClick = {
+                if (stream in browser.state.value.streams) playing = stream.uri
+            }, modifier = Modifier.fillMaxWidth()) { Text(stream.name) }
+        }
         item { Text(stringResource(R.string.preview_notice), style = MaterialTheme.typography.bodySmall) }
     }
 }
